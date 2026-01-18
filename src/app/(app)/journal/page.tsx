@@ -5,7 +5,7 @@ import ParticlesBackground from '@/components/particles-background';
 export default function JournalPage() {
   return (
     <div className="relative w-full h-full">
-      <ParticlesBackground id="journal" />
+      <ParticlesBackground id="journal-particles" preset="calm" />
       <main className="flex-1 flex flex-col p-4 md:p-6 gap-6 relative z-10">
         <header className="flex justify-between items-center">
           <div>

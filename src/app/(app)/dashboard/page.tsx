@@ -30,7 +30,7 @@ export default function DashboardPage() {
 
   return (
     <div className="relative w-full h-full">
-      <ParticlesBackground />
+      <ParticlesBackground id="dashboard-particles" preset="default" />
       <main className="flex-1 flex flex-col items-center justify-center p-4 md:p-8 relative z-10">
         <motion.div 
           className="text-center mb-12"

@@ -56,7 +56,7 @@ export default function MoneyPage() {
 
   return (
     <div className="relative w-full min-h-full">
-      <ParticlesBackground id="money" />
+      <ParticlesBackground id="money-particles" preset="default" />
       <main className="flex-1 flex flex-col p-4 md:p-6 gap-6 relative z-10">
         <header className="flex justify-between items-center">
           <div>
