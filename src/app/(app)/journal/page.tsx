@@ -1,6 +1,11 @@
+
+"use client";
+
 import { DecisionForm } from '@/components/journal/decision-form';
 import { DecisionList } from '@/components/journal/decision-list';
-import ParticlesBackground from '@/components/particles-background';
+import dynamic from 'next/dynamic';
+
+const ParticlesBackground = dynamic(() => import('@/components/particles-background'), { ssr: false });
 
 export default function JournalPage() {
   return (

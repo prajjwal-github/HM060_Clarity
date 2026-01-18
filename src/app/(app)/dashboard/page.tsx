@@ -7,7 +7,9 @@ import { FocusRing } from '@/components/dashboard/focus-ring';
 import { NodeButton } from '@/components/dashboard/node-button';
 import { Smile, CircleDollarSign, Repeat, BookText, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
-import ParticlesBackground from '@/components/particles-background';
+import dynamic from 'next/dynamic';
+
+const ParticlesBackground = dynamic(() => import('@/components/particles-background'), { ssr: false });
 
 const containerVariants = {
   hidden: { opacity: 0 },

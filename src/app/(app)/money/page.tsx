@@ -24,9 +24,11 @@ import { FinancialOverview } from '@/components/money/financial-overview';
 import { useMoney } from '@/context/money-context';
 import { useMood } from '@/context/mood-context';
 import { useToast } from '@/hooks/use-toast';
-import ParticlesBackground from '@/components/particles-background';
 import { Plus } from 'lucide-react';
 import { motion } from 'framer-motion';
+import dynamic from 'next/dynamic';
+
+const ParticlesBackground = dynamic(() => import('@/components/particles-background'), { ssr: false });
 
 export default function MoneyPage() {
   const [openIncome, setOpenIncome] = useState(false);

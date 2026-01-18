@@ -15,7 +15,13 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useUser } from '@/context/user-context';
-import VantaBackground from '@/components/vanta-background';
+import dynamic from 'next/dynamic';
+
+const VantaBackground = dynamic(() => import('@/components/vanta-background'), {
+  ssr: false,
+  loading: () => <div className="fixed top-0 left-0 w-full h-full -z-10 bg-background" />
+});
+
 
 const loginSchema = z.object({
   email: z.string().email('Please enter a valid email address.'),
@@ -59,7 +65,7 @@ export default function LoginPage() {
       userName = nameFromEmail.charAt(0).toUpperCase() + nameFromEmail.slice(1);
     }
     
-    // Simulate setting user in context
+    // Set user in context before redirecting
     setUser({ name: userName });
     
     toast({

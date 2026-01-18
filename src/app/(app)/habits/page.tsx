@@ -1,6 +1,11 @@
+
+"use client";
+
 import { AddHabit } from '@/components/habits/add-habit';
 import { HabitList } from '@/components/habits/habit-list';
-import ParticlesBackground from '@/components/particles-background';
+import dynamic from 'next/dynamic';
+
+const ParticlesBackground = dynamic(() => import('@/components/particles-background'), { ssr: false });
 
 export default function HabitsPage() {
   return (
