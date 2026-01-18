@@ -24,6 +24,9 @@ import { FinancialOverview } from '@/components/money/financial-overview';
 import { useMoney } from '@/context/money-context';
 import { useMood } from '@/context/mood-context';
 import { useToast } from '@/hooks/use-toast';
+import ParticlesBackground from '@/components/particles-background';
+import { Plus } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function MoneyPage() {
   const [openIncome, setOpenIncome] = useState(false);
@@ -35,8 +38,11 @@ export default function MoneyPage() {
 
   useEffect(() => {
     const latestMood = moods.length > 0 ? moods[0] : null;
-    if (latestMood && latestMood.mood === 'sad') {
-      setShowSpendingAlert(true);
+    if (latestMood && (latestMood.mood === 'sad' || latestMood.mood === 'neutral')) {
+      const timer = setTimeout(() => {
+        setShowSpendingAlert(true);
+      }, 3000);
+      return () => clearTimeout(timer);
     }
   }, [moods]);
   
@@ -49,53 +55,52 @@ export default function MoneyPage() {
   };
 
   return (
-    <main className="flex-1 flex flex-col p-4 md:p-6 gap-6">
-      <header className="flex justify-between items-center">
-        <div>
-          <h1 className="font-headline text-3xl font-bold">Financial Hub</h1>
-          <p className="text-muted-foreground">Track your income and expenses.</p>
-        </div>
-        <div className="flex gap-2">
-          <Dialog open={openIncome} onOpenChange={setOpenIncome}>
-            <DialogTrigger asChild>
-              <Button>Add Income</Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Add Income</DialogTitle>
-              </DialogHeader>
-              <TransactionForm type="income" onSubmit={handleAddTransaction} onFinished={() => setOpenIncome(false)} />
-            </DialogContent>
-          </Dialog>
-          <Dialog open={openExpense} onOpenChange={setOpenExpense}>
-            <DialogTrigger asChild>
-              <Button variant="secondary">Add Expense</Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Add Expense</DialogTitle>
-              </DialogHeader>
-              <TransactionForm type="expense" onSubmit={handleAddTransaction} onFinished={() => setOpenExpense(false)} />
-            </DialogContent>
-          </Dialog>
-        </div>
-      </header>
+    <div className="relative w-full min-h-full">
+      <ParticlesBackground id="money" />
+      <main className="flex-1 flex flex-col p-4 md:p-6 gap-6 relative z-10">
+        <header className="flex justify-between items-center">
+          <div>
+            <h1 className="font-headline text-3xl font-bold">Financial Hub</h1>
+            <p className="text-muted-foreground">Your personal finance command center.</p>
+          </div>
+        </header>
 
-      <FinancialOverview />
-      
-      <AlertDialog open={showSpendingAlert} onOpenChange={setShowSpendingAlert}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Emotional Spending Alert</AlertDialogTitle>
-            <AlertDialogDescription>
-              We noticed you're feeling a bit down today. Be mindful of your spending, as emotions can sometimes influence financial decisions.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogAction>Got it</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </main>
+        <FinancialOverview />
+        
+        <AlertDialog open={showSpendingAlert} onOpenChange={setShowSpendingAlert}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Emotional Spending Alert</AlertDialogTitle>
+              <AlertDialogDescription>
+                We noticed you're feeling a bit down today. Be mindful of your spending, as emotions can sometimes influence financial decisions.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogAction onClick={() => setShowSpendingAlert(false)}>Got it</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+
+         <div className="fixed bottom-6 right-6 z-50 flex flex-col items-center gap-2">
+            <Dialog open={openExpense} onOpenChange={setOpenExpense}>
+              <DialogTrigger asChild>
+                  <motion.button
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.9 }}
+                    className="w-14 h-14 bg-primary text-primary-foreground rounded-full flex items-center justify-center shadow-lg"
+                  >
+                    <Plus className="w-8 h-8" />
+                  </motion.button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Add Expense</DialogTitle>
+                </DialogHeader>
+                <TransactionForm type="expense" onSubmit={handleAddTransaction} onFinished={() => setOpenExpense(false)} />
+              </DialogContent>
+            </Dialog>
+         </div>
+      </main>
+    </div>
   );
 }

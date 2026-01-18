@@ -15,6 +15,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useUser } from '@/context/user-context';
+import VantaBackground from '@/components/vanta-background';
 
 const loginSchema = z.object({
   email: z.string().email('Please enter a valid email address.'),
@@ -50,16 +51,16 @@ export default function LoginPage() {
   const handleAuthAction = (data: LoginFormValues | SignupFormValues) => {
     setIsLoading(true);
 
-    // This is where we simulate setting the user in the context
-    if (isSigningUp) {
-      setUser({ name: (data as SignupFormValues).name });
-    } else {
-      // In a real login, you'd fetch user data. Here we'll simulate it
-      // using the part of the email before the @ as a name.
-      const nameFromEmail = (data as LoginFormValues).email.split('@')[0];
-      const capitalizedName = nameFromEmail.charAt(0).toUpperCase() + nameFromEmail.slice(1);
-      setUser({ name: capitalizedName });
+    let userName = '';
+    if ('name' in data) { // Signup
+      userName = data.name;
+    } else { // Login
+      const nameFromEmail = data.email.split('@')[0];
+      userName = nameFromEmail.charAt(0).toUpperCase() + nameFromEmail.slice(1);
     }
+    
+    // Simulate setting user in context
+    setUser({ name: userName });
     
     toast({
         title: isSigningUp ? 'Account Created!' : 'Logged In!',
@@ -81,6 +82,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center p-4 bg-background overflow-hidden relative">
+      <VantaBackground />
       <div className="absolute top-8 left-8 z-10">
         <Link href="/">
            <AppLogo />

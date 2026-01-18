@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { motion } from 'framer-motion';
 
 const formSchema = z.object({
   type: z.enum(['income', 'expense']),
@@ -17,7 +18,7 @@ const formSchema = z.object({
 
 type TransactionFormValues = z.infer<typeof formSchema>;
 
-const expenseCategories = ['Food', 'Transport', 'Entertainment', 'Bills', 'Shopping', 'Other'];
+const expenseCategories = ['Food', 'Transport', 'Shopping', 'Home', 'Fun', 'Health', 'Cafe', 'Bills', 'Other'];
 const incomeCategories = ['Salary', 'Freelance', 'Investment', 'Gift', 'Other'];
 
 interface TransactionFormProps {
@@ -95,7 +96,12 @@ export function TransactionForm({ type, onSubmit, onFinished }: TransactionFormP
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full">Add Transaction</Button>
+        <motion.div
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          <Button type="submit" className="w-full">Add Transaction</Button>
+        </motion.div>
       </form>
     </Form>
   );
