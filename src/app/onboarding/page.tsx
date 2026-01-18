@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -35,25 +36,27 @@ export default function OnboardingPage() {
   const { isOnboarded, completeOnboarding } = useOnboarding();
   const [currentStep, setCurrentStep] = useState(0);
 
+  const form = useForm<OnboardingFormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: user?.name || '',
+      age: '' as any, // Prevent uncontrolled to controlled input warning
+      mainGoal: '',
+    },
+  });
+
   useEffect(() => {
     // If already onboarded, redirect to dashboard.
     if (isOnboarded) {
       router.replace('/dashboard');
+      return;
     }
     // Pre-fill name from user context if available (e.g. from signup)
     if(user?.name) {
       form.setValue('name', user.name);
     }
-  }, [isOnboarded, router, user?.name]);
+  }, [isOnboarded, router, user?.name, form]);
 
-  const form = useForm<OnboardingFormValues>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: user?.name || '',
-      age: undefined,
-      mainGoal: '',
-    },
-  });
 
   const onSubmit = (data: OnboardingFormValues) => {
     setUser({ ...user, ...data }); // Merge with existing user data
@@ -88,6 +91,16 @@ export default function OnboardingPage() {
       </div>
     );
   }
+
+  // If user is already onboarded but the redirect hasn't happened yet, show loader
+  if (isOnboarded) {
+    return (
+      <div className="flex h-screen items-center justify-center bg-background">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+      </div>
+    );
+  }
+
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center p-4">
