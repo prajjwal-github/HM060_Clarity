@@ -21,12 +21,9 @@ const loginSchema = z.object({
 });
 
 const signupSchema = z.object({
+  name: z.string().min(2, 'Name is required.'),
   email: z.string().email('Please enter a valid email address.'),
   password: z.string().min(8, 'Password must be at least 8 characters.'),
-  confirmPassword: z.string(),
-}).refine(data => data.password === data.confirmPassword, {
-  message: "Passwords don't match",
-  path: ['confirmPassword'],
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -34,6 +31,7 @@ type SignupFormValues = z.infer<typeof signupSchema>;
 
 export default function LoginPage() {
   const [isSigningUp, setIsSigningUp] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
 
@@ -44,10 +42,11 @@ export default function LoginPage() {
 
   const signupForm = useForm<SignupFormValues>({
     resolver: zodResolver(signupSchema),
-    defaultValues: { email: '', password: '', confirmPassword: '' },
+    defaultValues: { name: '', email: '', password: ''},
   });
   
-  const handleAuthAction = () => {
+  const handleAuthAction = (data: LoginFormValues | SignupFormValues) => {
+    setIsLoading(true);
     // In a real app, you'd handle Firebase auth here.
     // For this prototype, we'll simulate success and go to onboarding.
     toast({
@@ -56,8 +55,9 @@ export default function LoginPage() {
     });
     // This simulates a successful auth action
     setTimeout(() => {
-        router.push('/onboarding');
-    }, 1000);
+        router.push(isSigningUp ? '/onboarding' : '/dashboard');
+        setIsLoading(false);
+    }, 1500);
   };
   
   const formVariants = {
@@ -67,17 +67,20 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
+    <div className="flex min-h-screen items-center justify-center p-4 bg-background overflow-hidden relative">
       <div className="absolute top-8 left-8 z-10">
         <Link href="/">
            <AppLogo />
         </Link>
       </div>
 
-      <div className="w-full max-w-md">
+      <div className="w-full max-w-md z-10">
         <motion.div
             layout
-            className="rounded-xl border bg-card/60 p-6 shadow-2xl backdrop-blur-lg sm:p-8"
+            initial={{ scale: 0.95, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.5, ease: "circOut" }}
+            className="rounded-xl border bg-card/50 p-6 shadow-2xl backdrop-blur-xl sm:p-8"
         >
           <motion.div layout="position" className="mb-6 text-center">
             <h1 className="font-headline text-3xl font-bold">
@@ -99,28 +102,27 @@ export default function LoginPage() {
               onSubmit={isSigningUp ? signupForm.handleSubmit(handleAuthAction) : loginForm.handleSubmit(handleAuthAction)}
               className="space-y-4"
             >
+              {isSigningUp && (
+                <div className="space-y-2">
+                  <Label htmlFor="name">Name</Label>
+                  <Input id="name" placeholder="Alex Doe" {...signupForm.register('name')} />
+                  <p className="text-sm font-medium text-destructive h-4">{signupForm.formState.errors.name?.message}</p>
+                </div>
+              )}
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
                 <Input id="email" type="email" placeholder="you@example.com" {...(isSigningUp ? signupForm.register('email') : loginForm.register('email'))} />
-                 <p className="text-sm font-medium text-destructive">{signupForm.formState.errors.email?.message || loginForm.formState.errors.email?.message}</p>
+                 <p className="text-sm font-medium text-destructive h-4">{signupForm.formState.errors.email?.message || loginForm.formState.errors.email?.message}</p>
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="password">Password</Label>
                 <Input id="password" type="password" placeholder="••••••••" {...(isSigningUp ? signupForm.register('password') : loginForm.register('password'))} />
-                 <p className="text-sm font-medium text-destructive">{signupForm.formState.errors.password?.message || loginForm.formState.errors.password?.message}</p>
+                 <p className="text-sm font-medium text-destructive h-4">{signupForm.formState.errors.password?.message || loginForm.formState.errors.password?.message}</p>
               </div>
 
-              {isSigningUp && (
-                <div className="space-y-2">
-                  <Label htmlFor="confirmPassword">Confirm Password</Label>
-                  <Input id="confirmPassword" type="password" placeholder="••••••••" {...signupForm.register('confirmPassword')} />
-                  <p className="text-sm font-medium text-destructive">{signupForm.formState.errors.confirmPassword?.message}</p>
-                </div>
-              )}
-
-              <Button type="submit" className="w-full font-bold">
-                {isSigningUp ? 'Create Account' : 'Sign In'}
+              <Button type="submit" className="w-full font-bold" disabled={isLoading}>
+                {isLoading ? 'Processing...' : (isSigningUp ? 'Create Account' : 'Sign In')}
               </Button>
             </motion.form>
           </AnimatePresence>

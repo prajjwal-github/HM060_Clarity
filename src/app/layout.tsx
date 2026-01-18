@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from '@/lib/utils';
-import { AppContextProvider } from '@/context/app-context';
+import { SmoothScrollProvider } from '@/context/smooth-scroll-provider';
+import { AnimatedBackground } from '@/components/animated-background';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' });
+
 
 export const metadata: Metadata = {
   title: 'NeuroFlow',
@@ -19,17 +22,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-      </head>
-      <body className={cn("font-body antialiased animated-gradient", inter.variable)}>
-        <AppContextProvider>
+      <body className={cn("font-body antialiased", inter.variable, spaceGrotesk.variable)}>
+        <SmoothScrollProvider>
+          <AnimatedBackground />
           {children}
-        </AppContextProvider>
-        <Toaster />
+          <Toaster />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

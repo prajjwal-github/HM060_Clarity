@@ -14,13 +14,14 @@ const containerVariants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.1,
+      delayChildren: 0.3,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { y: 20, opacity: 0 },
-  visible: { y: 0, opacity: 1 },
+  hidden: { y: 20, opacity: 0, scale: 0.9 },
+  visible: { y: 0, opacity: 1, scale: 1 },
 };
 
 export default function DashboardPage() {
@@ -49,10 +50,10 @@ export default function DashboardPage() {
         {/* Connection Lines */}
         <div className="absolute w-full h-full">
             <svg width="100%" height="100%" viewBox="0 0 500 500" className="opacity-10 dark:opacity-20">
-                <motion.path d="M 250,250 L 100,100" stroke="currentColor" strokeWidth="2" strokeDasharray="5,5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.5 }}/>
-                <motion.path d="M 250,250 L 400,100" stroke="currentColor" strokeWidth="2" strokeDasharray="5,5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.6 }}/>
-                <motion.path d="M 250,250 L 100,400" stroke="currentColor" strokeWidth="2" strokeDasharray="5,5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.7 }}/>
-                <motion.path d="M 250,250 L 400,400" stroke="currentColor" strokeWidth="2" strokeDasharray="5,5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.8 }}/>
+                <motion.path d="M 250,250 L 120,120" stroke="currentColor" strokeWidth="2" strokeDasharray="5,5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.5 }}/>
+                <motion.path d="M 250,250 L 380,120" stroke="currentColor" strokeWidth="2" strokeDasharray="5,5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.6 }}/>
+                <motion.path d="M 250,250 L 120,380" stroke="currentColor" strokeWidth="2" strokeDasharray="5,5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.7 }}/>
+                <motion.path d="M 250,250 L 380,380" stroke="currentColor" strokeWidth="2" strokeDasharray="5,5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, delay: 0.8 }}/>
             </svg>
         </div>
 
@@ -60,16 +61,16 @@ export default function DashboardPage() {
           <FocusRing />
         </Link>
         
-        <motion.div variants={itemVariants} className="absolute top-0 left-1/4 -translate-x-1/2">
+        <motion.div variants={itemVariants} className="absolute top-[10%] left-1/2 -translate-x-1/2">
             <NodeButton href="/mood" icon={Smile} label="Mood" />
         </motion.div>
-        <motion.div variants={itemVariants} className="absolute top-0 right-1/4 translate-x-1/2">
+        <motion.div variants={itemVariants} className="absolute top-1/2 right-[10%] -translate-y-1/2">
             <NodeButton href="/money" icon={CircleDollarSign} label="Money" />
         </motion.div>
-        <motion.div variants={itemVariants} className="absolute bottom-0 left-1/4 -translate-x-1/2">
+        <motion.div variants={itemVariants} className="absolute bottom-[10%] left-1/2 -translate-x-1/2">
             <NodeButton href="/habits" icon={Repeat} label="Habits" />
         </motion.div>
-         <motion.div variants={itemVariants} className="absolute bottom-0 right-1/4 translate-x-1/2">
+         <motion.div variants={itemVariants} className="absolute top-1/2 left-[10%] -translate-y-1/2">
             <NodeButton href="/journal" icon={BookText} label="Thoughts" />
         </motion.div>
       </motion.div>

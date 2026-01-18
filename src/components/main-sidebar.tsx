@@ -15,7 +15,9 @@ import {
   PanelLeft,
   Settings,
   User,
-  LogOut
+  LogOut,
+  Moon,
+  Sun,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -36,6 +38,7 @@ import { useUser } from "@/context/user-context";
 import { useOnboarding } from "@/hooks/use-onboarding";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { AppLogo } from "./app-logo";
+import { useTheme } from "@/hooks/use-theme";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
@@ -48,12 +51,14 @@ const navItems = [
 ];
 
 export function MainSidebar() {
-  const { user } = useUser();
+  const { user, setUser } = useUser();
   const { clearOnboarding } = useOnboarding();
   const router = useRouter();
   const pathname = usePathname();
+  const { theme, setTheme } = useTheme();
 
   const handleLogout = () => {
+    setUser(null);
     clearOnboarding();
     router.push('/login');
   };
@@ -77,7 +82,16 @@ export function MainSidebar() {
           ))}
         </nav>
       </div>
-      <div className="mt-auto p-4 border-t">
+      <div className="mt-auto p-4 border-t space-y-2">
+        <Button
+            variant="ghost"
+            size="sm"
+            className="w-full justify-start gap-3"
+            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+        >
+          {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+          <span>{theme === 'light' ? 'Dark' : 'Light'} Mode</span>
+        </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="flex items-center justify-start gap-3 w-full h-auto p-2">
@@ -85,9 +99,9 @@ export function MainSidebar() {
                 <AvatarImage src={`https://i.pravatar.cc/150?u=${user?.name}`} />
                 <AvatarFallback>{user?.name?.charAt(0).toUpperCase() ?? 'U'}</AvatarFallback>
               </Avatar>
-              <div className="flex flex-col items-start">
-                <span className="font-medium">{user?.name ?? 'User'}</span>
-                <span className="text-xs text-muted-foreground">{user?.mainGoal ? `Goal: ${user.mainGoal.substring(0,20)}...`: ''}</span>
+              <div className="flex flex-col items-start overflow-hidden">
+                <span className="font-medium truncate">{user?.name ?? 'User'}</span>
+                <span className="text-xs text-muted-foreground truncate">{user?.mainGoal ? `Goal: ${user.mainGoal.substring(0,20)}...`: ''}</span>
               </div>
             </Button>
           </DropdownMenuTrigger>
@@ -113,13 +127,13 @@ export function MainSidebar() {
 
   return (
     <>
-      <aside className="hidden border-r bg-card md:flex md:flex-col w-64">
+      <aside className="hidden border-r bg-card/50 md:flex md:flex-col w-64">
         <div className="flex h-16 items-center border-b px-6">
           <AppLogo />
         </div>
         {navContent}
       </aside>
-      <header className="flex h-14 items-center gap-4 border-b bg-card px-6 md:hidden">
+      <header className="flex h-14 items-center gap-4 border-b bg-card/50 backdrop-blur-md px-6 md:hidden sticky top-0 z-40">
         <Sheet>
           <SheetTrigger asChild>
             <Button size="icon" variant="outline">
@@ -127,7 +141,7 @@ export function MainSidebar() {
               <span className="sr-only">Toggle navigation menu</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="flex flex-col p-0">
+          <SheetContent side="left" className="flex flex-col p-0 bg-card/80 backdrop-blur-xl">
              <div className="flex h-16 items-center border-b px-6">
                <AppLogo />
             </div>

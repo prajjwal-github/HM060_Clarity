@@ -3,26 +3,26 @@
     {
       "id": "hero-1",
       "description": "A person looking at a digital interface with glowing nodes, representing cognitive mapping.",
-      "imageUrl": "https://images.unsplash.com/photo-1758522490693-38f824cce8ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkaWdpdGFsJTIwaW50ZXJmYWNlfGVufDB8fHx8MTc2ODcxNzU2OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1597075095391-f15c2f9f359a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwaW50ZXJmYWNlfGVufDB8fHx8MTc2ODcxNzU2OXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "digital interface"
     },
     {
       "id": "feature-1",
-      "description": "A calm person meditating, representing mood tracking.",
-      "imageUrl": "https://images.unsplash.com/photo-1724166643555-9b0b16767057?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtZWRpdGF0aW9uJTIwcGVhY2V8ZW58MHx8fHwxNzY4NzE3NTY5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "meditation peace"
+      "description": "An abstract representation of interconnected thoughts and ideas, like a neural network.",
+      "imageUrl": "https://images.unsplash.com/photo-1590859808308-3d2d9c515b1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxuZXVyYWwlMjBuZXR3b3JrfGVufDB8fHx8MTc2ODcwMDU4Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "neural network"
     },
     {
       "id": "feature-2",
-      "description": "A person writing in a journal, representing decision logging.",
-      "imageUrl": "https://images.unsplash.com/photo-1579017308347-e53e0d2fc5e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3cml0aW5nJTIwam91cm5hbHxlbnwwfHx8fDE3Njg3MTc1Njl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "writing journal"
+      "description": "An open journal with glowing lines emerging from it, representing AI insights.",
+      "imageUrl": "https://images.unsplash.com/photo-1573382493305-65e9cf1e21c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhaSUyMGpvdXJuYWx8ZW58MHx8fHwxNzY4NzE4MzQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ai journal"
     },
     {
       "id": "feature-3",
-      "description": "A visual graph of financial data, representing money tracking.",
-      "imageUrl": "https://images.unsplash.com/photo-1535320903710-d993d3d77d29?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmaW5hbmNlJTIwY2hhcnR8ZW58MHx8fHwxNzY4NzAxODcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "finance chart"
+      "description": "A path of stepping stones, symbolizing the journey of building habits.",
+      "imageUrl": "https://images.unsplash.com/photo-1765880775706-3f8590342ef2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxoYWJpdCUyMGpvdXJuZXl8ZW58MHx8fHwxNzY4NzE4MzQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "habit journey"
     }
   ]
 }

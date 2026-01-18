@@ -1,8 +1,7 @@
 export type User = {
   name: string;
-  age: number;
-  mainGoal: string;
-  biggestStruggle: string;
+  age?: number;
+  mainGoal?: string;
 };
 
 export type Mood = {

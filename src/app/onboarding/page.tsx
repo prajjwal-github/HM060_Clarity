@@ -20,7 +20,6 @@ const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
   age: z.coerce.number().min(13, "You must be at least 13 years old."),
   mainGoal: z.string().min(10, "Please describe your goal in a bit more detail."),
-  biggestStruggle: z.string().min(10, "Please describe your struggle in a bit more detail."),
 });
 
 type OnboardingFormValues = z.infer<typeof formSchema>;
@@ -28,33 +27,36 @@ type OnboardingFormValues = z.infer<typeof formSchema>;
 const steps = [
   { id: 'step1', title: 'About You', fields: ['name', 'age'] },
   { id: 'step2', title: 'Your North Star', fields: ['mainGoal'] },
-  { id: 'step3', title: 'Your Current Challenge', fields: ['biggestStruggle'] },
 ];
 
 export default function OnboardingPage() {
   const router = useRouter();
-  const { setUser } = useUser();
+  const { user, setUser } = useUser();
   const { isOnboarded, completeOnboarding } = useOnboarding();
   const [currentStep, setCurrentStep] = useState(0);
 
   useEffect(() => {
+    // If already onboarded, redirect to dashboard.
     if (isOnboarded) {
       router.replace('/dashboard');
     }
-  }, [isOnboarded, router]);
+    // Pre-fill name from user context if available (e.g. from signup)
+    if(user?.name) {
+      form.setValue('name', user.name);
+    }
+  }, [isOnboarded, router, user?.name]);
 
   const form = useForm<OnboardingFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: '',
+      name: user?.name || '',
       age: undefined,
       mainGoal: '',
-      biggestStruggle: '',
     },
   });
 
   const onSubmit = (data: OnboardingFormValues) => {
-    setUser(data);
+    setUser({ ...user, ...data }); // Merge with existing user data
     completeOnboarding();
     router.push('/dashboard');
   };
@@ -78,9 +80,10 @@ export default function OnboardingPage() {
     }
   };
 
-  if (isOnboarded === undefined || isOnboarded) {
+  // While checking onboarding status, show a loader
+  if (isOnboarded === undefined) {
     return (
-      <div className="flex h-screen items-center justify-center">
+      <div className="flex h-screen items-center justify-center bg-background">
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-primary border-t-transparent" />
       </div>
     );
@@ -91,7 +94,7 @@ export default function OnboardingPage() {
       <div className="absolute top-8">
         <AppLogo />
       </div>
-      <Card className="w-full max-w-lg shadow-2xl">
+      <Card className="w-full max-w-lg shadow-2xl bg-card/50 backdrop-blur-xl">
         <CardHeader>
           <Progress value={((currentStep + 1) / steps.length) * 100} className="mb-4" />
           <CardTitle className="font-headline text-2xl">{steps[currentStep].title}</CardTitle>
@@ -99,14 +102,14 @@ export default function OnboardingPage() {
         </CardHeader>
         <CardContent>
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <form className="overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentStep}
                   initial={{ x: 300, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   exit={{ x: -300, opacity: 0 }}
-                  transition={{ duration: 0.3 }}
+                  transition={{ duration: 0.5, ease: 'easeInOut' }}
                 >
                   {currentStep === 0 && (
                     <div className="space-y-4">
@@ -147,24 +150,9 @@ export default function OnboardingPage() {
                         <FormItem>
                           <FormLabel>What's your primary goal right now?</FormLabel>
                           <FormControl>
-                            <Textarea placeholder="e.g., I want to build a consistent morning routine to feel more energized." {...field} />
+                            <Textarea placeholder="e.g., I want to build a consistent morning routine to feel more energized." {...field} rows={4}/>
                           </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  )}
-
-                  {currentStep === 2 && (
-                    <FormField
-                      control={form.control}
-                      name="biggestStruggle"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>What's your biggest struggle affecting this goal?</FormLabel>
-                          <FormControl>
-                            <Textarea placeholder="e.g., I struggle with procrastination and getting distracted by my phone." {...field} />
-                          </FormControl>
+                           <FormDescription>This will help us tailor your experience.</FormDescription>
                           <FormMessage />
                         </FormItem>
                       )}
@@ -180,7 +168,7 @@ export default function OnboardingPage() {
             Back
           </Button>
           <Button onClick={nextStep}>
-            {currentStep === steps.length - 1 ? 'Finish' : 'Next'}
+            {currentStep === steps.length - 1 ? 'Finish Setup' : 'Next'}
           </Button>
         </div>
       </Card>

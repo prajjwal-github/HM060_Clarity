@@ -2,16 +2,17 @@
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import type { User } from '@/lib/types';
+import { useLocalStorage } from '@/hooks/use-local-storage';
 
 interface UserContextType {
   user: User | null;
-  setUser: (user: User) => void;
+  setUser: (user: User | null) => void;
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export function UserProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useLocalStorage<User | null>('neuroflow_user', null);
 
   return (
     <UserContext.Provider value={{ user, setUser }}>
