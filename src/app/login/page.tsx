@@ -14,6 +14,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
+import { useUser } from '@/context/user-context';
 
 const loginSchema = z.object({
   email: z.string().email('Please enter a valid email address.'),
@@ -34,6 +35,7 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
+  const { setUser } = useUser();
 
   const loginForm = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -47,13 +49,24 @@ export default function LoginPage() {
   
   const handleAuthAction = (data: LoginFormValues | SignupFormValues) => {
     setIsLoading(true);
-    // In a real app, you'd handle Firebase auth here.
-    // For this prototype, we'll simulate success and go to onboarding.
+
+    // This is where we simulate setting the user in the context
+    if (isSigningUp) {
+      setUser({ name: (data as SignupFormValues).name });
+    } else {
+      // In a real login, you'd fetch user data. Here we'll simulate it
+      // using the part of the email before the @ as a name.
+      const nameFromEmail = (data as LoginFormValues).email.split('@')[0];
+      const capitalizedName = nameFromEmail.charAt(0).toUpperCase() + nameFromEmail.slice(1);
+      setUser({ name: capitalizedName });
+    }
+    
     toast({
         title: isSigningUp ? 'Account Created!' : 'Logged In!',
         description: "You're being redirected...",
     });
-    // This simulates a successful auth action
+
+    // This simulates a successful auth action and redirects
     setTimeout(() => {
         router.push(isSigningUp ? '/onboarding' : '/dashboard');
         setIsLoading(false);
