@@ -26,5 +26,14 @@ export function useOnboarding() {
     }
   }, []);
 
-  return { isOnboarded, completeOnboarding };
+  const clearOnboarding = useCallback(() => {
+    try {
+      window.localStorage.removeItem(ONBOARDING_KEY);
+      setIsOnboarded(false);
+    } catch (error) {
+      console.warn('Error clearing localStorage', error);
+    }
+  }, []);
+
+  return { isOnboarded, completeOnboarding, clearOnboarding };
 }

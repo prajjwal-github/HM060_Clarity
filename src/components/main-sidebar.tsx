@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
 import {
   BrainCircuit,
@@ -24,12 +25,15 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { useUser } from "@/context/user-context";
+import { useOnboarding } from "@/hooks/use-onboarding";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { AppLogo } from "./app-logo";
 
@@ -45,7 +49,14 @@ const navItems = [
 
 export function MainSidebar() {
   const { user } = useUser();
+  const { clearOnboarding } = useOnboarding();
+  const router = useRouter();
   const pathname = usePathname();
+
+  const handleLogout = () => {
+    clearOnboarding();
+    router.push('/login');
+  };
   
   const navContent = (
     <>
@@ -67,29 +78,48 @@ export function MainSidebar() {
         </nav>
       </div>
       <div className="mt-auto p-4 border-t">
-          <div className="flex items-center gap-3">
-            <Avatar>
-              <AvatarImage src={`https://i.pravatar.cc/150?u=${user?.name}`} />
-              <AvatarFallback>{user?.name?.charAt(0).toUpperCase() ?? 'U'}</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col">
-              <span className="font-medium">{user?.name ?? 'User'}</span>
-              <span className="text-xs text-muted-foreground">{user?.mainGoal ? `Goal: ${user.mainGoal.substring(0,20)}...`: ''}</span>
-            </div>
-          </div>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" className="flex items-center justify-start gap-3 w-full h-auto p-2">
+              <Avatar>
+                <AvatarImage src={`https://i.pravatar.cc/150?u=${user?.name}`} />
+                <AvatarFallback>{user?.name?.charAt(0).toUpperCase() ?? 'U'}</AvatarFallback>
+              </Avatar>
+              <div className="flex flex-col items-start">
+                <span className="font-medium">{user?.name ?? 'User'}</span>
+                <span className="text-xs text-muted-foreground">{user?.mainGoal ? `Goal: ${user.mainGoal.substring(0,20)}...`: ''}</span>
+              </div>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-56" align="end" forceMount>
+            <DropdownMenuLabel className="font-normal">
+              <div className="flex flex-col space-y-1">
+                <p className="text-sm font-medium leading-none">{user?.name}</p>
+                <p className="text-xs leading-none text-muted-foreground">
+                  User
+                </p>
+              </div>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={handleLogout}>
+              <LogOut className="mr-2 h-4 w-4" />
+              <span>Log out</span>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </>
   );
 
   return (
     <>
-      <aside className="hidden border-r bg-muted/40 md:flex md:flex-col w-64">
+      <aside className="hidden border-r bg-card md:flex md:flex-col w-64">
         <div className="flex h-16 items-center border-b px-6">
           <AppLogo />
         </div>
         {navContent}
       </aside>
-      <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-6 md:hidden">
+      <header className="flex h-14 items-center gap-4 border-b bg-card px-6 md:hidden">
         <Sheet>
           <SheetTrigger asChild>
             <Button size="icon" variant="outline">

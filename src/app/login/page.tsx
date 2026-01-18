@@ -1,0 +1,155 @@
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { AnimatePresence, motion } from 'framer-motion';
+import { FcGoogle } from 'react-icons/fc';
+
+import { AppLogo } from '@/components/app-logo';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
+
+const loginSchema = z.object({
+  email: z.string().email('Please enter a valid email address.'),
+  password: z.string().min(1, 'Password is required.'),
+});
+
+const signupSchema = z.object({
+  email: z.string().email('Please enter a valid email address.'),
+  password: z.string().min(8, 'Password must be at least 8 characters.'),
+  confirmPassword: z.string(),
+}).refine(data => data.password === data.confirmPassword, {
+  message: "Passwords don't match",
+  path: ['confirmPassword'],
+});
+
+type LoginFormValues = z.infer<typeof loginSchema>;
+type SignupFormValues = z.infer<typeof signupSchema>;
+
+export default function LoginPage() {
+  const [isSigningUp, setIsSigningUp] = useState(false);
+  const { toast } = useToast();
+  const router = useRouter();
+
+  const loginForm = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { email: '', password: '' },
+  });
+
+  const signupForm = useForm<SignupFormValues>({
+    resolver: zodResolver(signupSchema),
+    defaultValues: { email: '', password: '', confirmPassword: '' },
+  });
+  
+  const handleAuthAction = () => {
+    // In a real app, you'd handle Firebase auth here.
+    // For this prototype, we'll simulate success and go to onboarding.
+    toast({
+        title: isSigningUp ? 'Account Created!' : 'Logged In!',
+        description: "You're being redirected...",
+    });
+    // This simulates a successful auth action
+    setTimeout(() => {
+        router.push('/onboarding');
+    }, 1000);
+  };
+  
+  const formVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 },
+    exit: { opacity: 0, y: -20 },
+  };
+
+  return (
+    <div className="flex min-h-screen items-center justify-center p-4">
+      <div className="absolute top-8 left-8 z-10">
+        <Link href="/">
+           <AppLogo />
+        </Link>
+      </div>
+
+      <div className="w-full max-w-md">
+        <motion.div
+            layout
+            className="rounded-xl border bg-card/60 p-6 shadow-2xl backdrop-blur-lg sm:p-8"
+        >
+          <motion.div layout="position" className="mb-6 text-center">
+            <h1 className="font-headline text-3xl font-bold">
+              {isSigningUp ? 'Create an Account' : 'Welcome Back'}
+            </h1>
+            <p className="text-muted-foreground">
+              {isSigningUp ? 'to start your journey with NeuroFlow.' : 'to continue your journey.'}
+            </p>
+          </motion.div>
+
+          <AnimatePresence mode="wait">
+            <motion.form
+              key={isSigningUp ? 'signup' : 'login'}
+              variants={formVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              transition={{ duration: 0.3 }}
+              onSubmit={isSigningUp ? signupForm.handleSubmit(handleAuthAction) : loginForm.handleSubmit(handleAuthAction)}
+              className="space-y-4"
+            >
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input id="email" type="email" placeholder="you@example.com" {...(isSigningUp ? signupForm.register('email') : loginForm.register('email'))} />
+                 <p className="text-sm font-medium text-destructive">{signupForm.formState.errors.email?.message || loginForm.formState.errors.email?.message}</p>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <Input id="password" type="password" placeholder="••••••••" {...(isSigningUp ? signupForm.register('password') : loginForm.register('password'))} />
+                 <p className="text-sm font-medium text-destructive">{signupForm.formState.errors.password?.message || loginForm.formState.errors.password?.message}</p>
+              </div>
+
+              {isSigningUp && (
+                <div className="space-y-2">
+                  <Label htmlFor="confirmPassword">Confirm Password</Label>
+                  <Input id="confirmPassword" type="password" placeholder="••••••••" {...signupForm.register('confirmPassword')} />
+                  <p className="text-sm font-medium text-destructive">{signupForm.formState.errors.confirmPassword?.message}</p>
+                </div>
+              )}
+
+              <Button type="submit" className="w-full font-bold">
+                {isSigningUp ? 'Create Account' : 'Sign In'}
+              </Button>
+            </motion.form>
+          </AnimatePresence>
+
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t" />
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+            </div>
+          </div>
+
+          <Button variant="outline" className="w-full">
+            <FcGoogle className="mr-2 h-5 w-5" />
+            Google
+          </Button>
+
+          <p className="mt-6 text-center text-sm text-muted-foreground">
+            {isSigningUp ? 'Already have an account?' : "Don't have an account?"}{' '}
+            <button
+              onClick={() => setIsSigningUp(!isSigningUp)}
+              className="font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              {isSigningUp ? 'Sign In' : 'Sign Up'}
+            </button>
+          </p>
+        </motion.div>
+      </div>
+    </div>
+  );
+}

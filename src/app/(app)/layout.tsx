@@ -15,7 +15,7 @@ export default function AppLayout({
 
   useEffect(() => {
     if (isOnboarded === false) {
-      router.replace('/onboarding');
+      router.replace('/login');
     }
   }, [isOnboarded, router]);
 
@@ -28,7 +28,7 @@ export default function AppLayout({
   }
 
   return (
-    <div className="flex min-h-screen w-full">
+    <div className="flex min-h-screen w-full bg-background/80">
       <MainSidebar />
       <div className="flex flex-col flex-1">
         {children}

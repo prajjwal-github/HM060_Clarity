@@ -31,24 +31,24 @@
     --radius: 0.5rem;
   }
   .dark {
-    --background: 240 6% 10%;
+    --background: 240 6% 4%;
     --foreground: 0 0% 98%;
-    --card: 240 5% 12%;
+    --card: 240 5% 8%;
     --card-foreground: 0 0% 98%;
-    --popover: 240 6% 10%;
+    --popover: 240 6% 4%;
     --popover-foreground: 0 0% 98%;
     --primary: 252 53% 53%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 4% 16%;
+    --secondary: 240 4% 10%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 240 4% 20%;
+    --muted: 240 4% 14%;
     --muted-foreground: 240 4% 65%;
     --accent: 231 48% 48%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 4% 25%;
-    --input: 240 4% 25%;
+    --border: 240 4% 18%;
+    --input: 240 4% 18%;
     --ring: 252 53% 53%;
     --chart-1: 252 53% 53%;
     --chart-2: 231 48% 48%;
@@ -64,8 +64,6 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image: radial-gradient(hsl(var(--border)) 0.5px, transparent 0);
-    background-size: 20px 20px;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
@@ -73,5 +71,28 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .animated-gradient {
+    background-size: 200% 200%;
+    background-image: linear-gradient(
+      -45deg,
+      hsl(var(--background)),
+      hsl(var(--muted)),
+      hsl(var(--background)),
+      hsl(var(--muted))
+    );
+    animation: gradient 15s ease infinite;
+  }
+
+  @keyframes gradient {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
   }
 }
