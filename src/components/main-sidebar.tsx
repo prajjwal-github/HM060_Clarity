@@ -38,7 +38,7 @@ import { useUser } from "@/context/user-context";
 import { useOnboarding } from "@/hooks/use-onboarding";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { AppLogo } from "./app-logo";
-import { useTheme } from "@/hooks/use-theme";
+import { useTheme } from "@/context/theme-provider";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },

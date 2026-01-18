@@ -104,11 +104,11 @@ export default function MoodPage() {
                       excited: moods.filter(m => m.mood === 'excited').map(m => m.date),
                     }}
                     modifiersClassNames={{
-                      happy: 'bg-green-200 dark:bg-green-800 rounded-full',
-                      sad: 'bg-indigo-200 dark:bg-indigo-800 rounded-full',
-                      neutral: 'bg-gray-200 dark:bg-gray-700 rounded-full',
-                      calm: 'bg-blue-200 dark:bg-blue-800 rounded-full',
-                      excited: 'bg-yellow-200 dark:bg-yellow-800 rounded-full',
+                      happy: 'bg-green-500/20 dark:bg-green-500/30 rounded-full',
+                      sad: 'bg-indigo-500/20 dark:bg-indigo-500/30 rounded-full',
+                      neutral: 'bg-slate-500/20 dark:bg-slate-400/30 rounded-full',
+                      calm: 'bg-blue-500/20 dark:bg-blue-500/30 rounded-full',
+                      excited: 'bg-yellow-500/20 dark:bg-yellow-500/30 rounded-full',
                     }}
                 />
                 {selectedMood && (

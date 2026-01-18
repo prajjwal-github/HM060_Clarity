@@ -42,9 +42,11 @@ export function MoodHistoryChart() {
           <ResponsiveContainer>
             <LineChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-              <XAxis dataKey="date" stroke="hsl(var(--foreground))" />
+              <XAxis dataKey="date" stroke="hsl(var(--foreground))" axisLine={{ stroke: 'hsl(var(--border))' }} tickLine={{ stroke: 'hsl(var(--border))' }} />
               <YAxis
                 stroke="hsl(var(--foreground))"
+                axisLine={{ stroke: 'hsl(var(--border))' }}
+                tickLine={{ stroke: 'hsl(var(--border))' }}
                 domain={[0, 6]}
                 ticks={[1, 2, 3, 4, 5]}
                 tickFormatter={(value) => valueToLabel[value]}
@@ -52,9 +54,11 @@ export function MoodHistoryChart() {
               <Tooltip
                 contentStyle={{
                   backgroundColor: 'hsl(var(--card))',
-                  borderColor: 'hsl(var(--border))'
+                  borderColor: 'hsl(var(--border))',
+                  borderRadius: 'var(--radius)',
+                  boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
                 }}
-                labelStyle={{ color: 'hsl(var(--foreground))' }}
+                labelStyle={{ color: 'hsl(var(--foreground))', fontWeight: 'bold' }}
                 formatter={(value, name, props) => [`${valueToLabel[value as number]}: ${props.payload.note}`, '']}
               />
               <Line
@@ -62,8 +66,8 @@ export function MoodHistoryChart() {
                 dataKey="value"
                 stroke="hsl(var(--primary))"
                 strokeWidth={2}
-                dot={{ r: 4, fill: "hsl(var(--primary))" }}
-                activeDot={{ r: 8, fill: "hsl(var(--primary))" }}
+                dot={{ r: 4, fill: "hsl(var(--primary))", stroke: 'hsl(var(--card))', strokeWidth: 2 }}
+                activeDot={{ r: 8, fill: "hsl(var(--primary))", stroke: 'hsl(var(--card))', strokeWidth: 2 }}
               />
             </LineChart>
           </ResponsiveContainer>

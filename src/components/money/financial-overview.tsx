@@ -7,7 +7,16 @@ import { useMoney } from '@/context/money-context';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { format } from 'date-fns';
 
-const COLORS = ['#673AB7', '#3F51B5', '#7C4DFF', '#536DFE', '#303F9F', '#1A237E'];
+const CustomTooltip = ({ active, payload }: any) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="p-2 text-xs bg-background border rounded-lg shadow-lg">
+        <p className="font-bold">{`${payload[0].name}: $${payload[0].value.toFixed(2)}`}</p>
+      </div>
+    );
+  }
+  return null;
+};
 
 export function FinancialOverview() {
   const { transactions } = useMoney();
@@ -42,7 +51,7 @@ export function FinancialOverview() {
           <CardTitle>Income</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-4xl font-bold text-green-500">${income.toFixed(2)}</div>
+          <div className="text-4xl font-bold text-success">${income.toFixed(2)}</div>
         </CardContent>
       </Card>
       <Card>
@@ -50,7 +59,7 @@ export function FinancialOverview() {
           <CardTitle>Expenses</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-4xl font-bold text-red-500">${expenses.toFixed(2)}</div>
+          <div className="text-4xl font-bold text-destructive">${expenses.toFixed(2)}</div>
         </CardContent>
       </Card>
       <Card>
@@ -58,7 +67,7 @@ export function FinancialOverview() {
           <CardTitle>Balance</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className={`text-4xl font-bold ${balance >= 0 ? 'text-foreground' : 'text-red-500'}`}>
+          <div className={`text-4xl font-bold ${balance >= 0 ? 'text-foreground' : 'text-destructive'}`}>
             ${balance.toFixed(2)}
           </div>
         </CardContent>
@@ -83,10 +92,10 @@ export function FinancialOverview() {
                   className="text-xs"
                 >
                   {expenseByCategory.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                    <Cell key={`cell-${index}`} fill={`hsl(var(--chart-${(index % 5) + 1}))`} />
                   ))}
                 </Pie>
-                <Tooltip formatter={(value) => `$${Number(value).toFixed(2)}`} />
+                <Tooltip content={<CustomTooltip />} />
               </PieChart>
             </ResponsiveContainer>
           </div>
@@ -105,7 +114,7 @@ export function FinancialOverview() {
                                 <p className="font-medium">{t.description}</p>
                                 <p className="text-sm text-muted-foreground">{t.category} &bull; {format(t.date, 'MMM d')}</p>
                             </div>
-                            <div className={`font-semibold ${t.type === 'income' ? 'text-green-500' : 'text-red-500'}`}>
+                            <div className={`font-semibold ${t.type === 'income' ? 'text-success' : 'text-destructive'}`}>
                                 {t.type === 'income' ? '+' : '-'}${t.amount.toFixed(2)}
                             </div>
                         </div>
